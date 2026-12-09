@@ -1,0 +1,27 @@
+# Slurm ClusterName, must match slurm.conf
+# clusterName: my_cluster
+
+slurmrestd:
+  # url: http://slurm-restapi:6820
+  # Existing Secret holding the Slurm JWT signing key
+  jwtSecret:
+    # name: slurm-jwt
+    key: jwt_hs256.key
+
+# Existing Secret holding the Slurm-web keys (jwt.key, session.key)
+# keysSecret: slurm-web
+
+agent:
+  image:
+    repository: ghcr.io/rackslab/slurm-web-agent
+    tag: v8.0.0
+
+gateway:
+  image:
+    repository: ghcr.io/rackslab/slurm-web-gateway
+    tag: v8.0.0
+  # URL users open in their browser
+  # publicUrl: https://slurm.example.org
+  service:
+    type: ClusterIP
+    port: 5011

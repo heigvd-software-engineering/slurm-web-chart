@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-agent
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-agent
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-agent
+      # Restart the pod when the configuration changes
+      annotations:
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: agent
+          image: {{ .Values.agent.image.repository }}:{{ .Values.agent.image.tag }}
+          ports:
+            - name: http
+              containerPort: 5012
+          volumeMounts:
+            - name: config
+              mountPath: /etc/slurm-web
+            - name: keys
+              mountPath: /run/slurm-web
+      volumes:
+        - name: config
+          configMap:
+            name: {{ .Release.Name }}
+            items:
+              - key: agent.ini
+                path: agent.ini
+        - name: keys
+          projected:
+            defaultMode: 0440
+            sources:
+              - secret:
+                  name: {{ required "keysSecret is required" .Values.keysSecret }}
+                  items:
+                    - key: jwt.key
+                      path: jwt.key
+              - secret:
+                  name: {{ required "slurmrestd.jwtSecret.name is required" .Values.slurmrestd.jwtSecret.name }}
+                  items:
+                    - key: {{ .Values.slurmrestd.jwtSecret.key }}
+                      path: slurmrestd.key
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-agent
+spec:
+  selector:
+    app: {{ .Release.Name }}-agent
+  ports:
+    - port: 5012
+      targetPort: http

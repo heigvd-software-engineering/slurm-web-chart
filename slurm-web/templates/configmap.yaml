@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}
+data:
+  agent.ini: |
+    [service]
+    cluster={{ required "clusterName is required" .Values.clusterName }}
+
+    [slurmrestd]
+    uri={{ required "slurmrestd.url is required" .Values.slurmrestd.url }}
+    jwt_key=/run/slurm-web/slurmrestd.key
+
+    [jwt]
+    key=/run/slurm-web/jwt.key
+
+    [racksdb]
+    enabled=no
+  gateway.ini: |
+    [service]
+    session_key=/run/slurm-web/session.key
+
+    [agents]
+    url=http://{{ .Release.Name }}-agent:5012
+
+    [jwt]
+    key=/run/slurm-web/jwt.key
+    {{- with .Values.gateway.publicUrl }}
+
+    [ui]
+    host={{ . }}
+    {{- end }}
