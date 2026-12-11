@@ -11,6 +11,9 @@ slurmrestd:
 # Existing Secret holding the Slurm-web keys (jwt.key, session.key)
 # keysSecret: slurm-web
 
+# policy.ini content (default if empty)
+policy: ""
+
 metrics:
   enabled: false
   # prometheusUrl: http://<prometheus-server>

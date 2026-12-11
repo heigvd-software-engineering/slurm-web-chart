@@ -35,6 +35,10 @@ spec:
             items:
               - key: agent.ini
                 path: agent.ini
+              {{- if .Values.policy }}
+              - key: policy.ini
+                path: policy.ini
+              {{- end }}
         - name: keys
           projected:
             defaultMode: 0440

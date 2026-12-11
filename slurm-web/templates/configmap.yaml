@@ -30,6 +30,10 @@ data:
     {{- end }}
     
     {{- end }}
+  {{- with .Values.policy }}
+  policy.ini: |
+    {{- . | nindent 4 }}
+  {{- end }}
   gateway.ini: |
     [service]
     session_key=/run/slurm-web/session.key
