@@ -19,6 +19,8 @@ metrics:
   # prometheusUrl: http://<prometheus-server>
   # Networks allowed to read the agent /metrics, localhost only if empty
   restrict: []
+  # Scrap job metrics
+  jobs: false
 
 agent:
   image:

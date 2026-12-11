@@ -21,6 +21,9 @@ data:
     [metrics]
     enabled=yes
     host={{ required "metrics.prometheusUrl is required" .Values.metrics.prometheusUrl }}
+    {{- if .Values.metrics.jobs }}
+    jobs=yes
+    {{- end }}
     
     {{- with .Values.metrics.restrict }}
     restrict=
