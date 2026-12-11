@@ -14,5 +14,5 @@ Set `version` in `slurm-web/Chart.yaml`, commit, then:
 
 ```bash
 git tag v<version>
-git push origin v<version>
+git push --tags
 ```
