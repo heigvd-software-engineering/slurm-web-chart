@@ -11,6 +11,12 @@ slurmrestd:
 # Existing Secret holding the Slurm-web keys (jwt.key, session.key)
 # keysSecret: slurm-web
 
+metrics:
+  enabled: false
+  # prometheusUrl: http://<prometheus-server>
+  # Networks allowed to read the agent /metrics, localhost only if empty
+  restrict: []
+
 agent:
   image:
     repository: ghcr.io/rackslab/slurm-web-agent

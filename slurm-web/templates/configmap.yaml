@@ -16,6 +16,20 @@ data:
 
     [racksdb]
     enabled=no
+
+    {{- if .Values.metrics.enabled }}
+    [metrics]
+    enabled=yes
+    host={{ required "metrics.prometheusUrl is required" .Values.metrics.prometheusUrl }}
+    
+    {{- with .Values.metrics.restrict }}
+    restrict=
+    {{- range . }}
+      {{ . }}
+    {{- end }}
+    {{- end }}
+    
+    {{- end }}
   gateway.ini: |
     [service]
     session_key=/run/slurm-web/session.key
