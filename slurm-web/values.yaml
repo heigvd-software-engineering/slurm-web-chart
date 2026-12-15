@@ -36,3 +36,7 @@ gateway:
   service:
     type: ClusterIP
     port: 5011
+  ingress:
+    enabled: false
+    # className: traefik
+    # host: slurm.example.org
